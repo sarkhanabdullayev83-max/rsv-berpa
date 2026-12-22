@@ -24,6 +24,8 @@ swift build -c release 2>&1 | tail -1
 mkdir -p "$STAGE/Contents/"{MacOS,Helpers,Frameworks,Resources}
 cp .build/release/RSVBerpa "$STAGE/Contents/MacOS/"
 cp "$WORK/untrunc" "$STAGE/Contents/Helpers/"
+# Debug məlumatını çıxar: içində bu Mac-ın qovluq yolları olur
+strip -S -x "$STAGE/Contents/MacOS/RSVBerpa" "$STAGE/Contents/Helpers/untrunc" 2>/dev/null
 cp engine/COPYING-untrunc engine/rsv-suretlendirme.patch "$STAGE/Contents/Resources/"
 
 # 3. Kitabxanaları proqramın içinə qoy ki, Homebrew yenilənəndə xarab olmasın
@@ -48,6 +50,10 @@ bundle_libs() {
 }
 bundle_libs "$STAGE/Contents/Helpers/untrunc"
 
+# Ən yeni tələb edən hissəyə görə minimum macOS
+MIN_OS=$(for f in "$STAGE"/Contents/{MacOS,Helpers,Frameworks}/*; do
+  vtool -show-build "$f" | awk '/minos/{print $2; exit}'; done | sort -V | tail -1)
+
 # 4. İkon və Info.plist
 swift scripts/icon.swift .build/icon.png
 ICONSET=.build/AppIcon.iconset
@@ -70,7 +76,7 @@ cat > "$STAGE/Contents/Info.plist" <<PLIST
 <key>CFBundleShortVersionString</key><string>1.0</string>
 <key>CFBundleVersion</key><string>1</string>
 <key>CFBundleDevelopmentRegion</key><string>az</string>
-<key>LSMinimumSystemVersion</key><string>$(sw_vers -productVersion | cut -d. -f1).0</string>
+<key>LSMinimumSystemVersion</key><string>$MIN_OS</string>
 <key>NSHighResolutionCapable</key><true/>
 <key>NSRemovableVolumesUsageDescription</key><string>Kartdakı yarımçıq RSV fayllarını tapmaq və oxumaq üçün.</string>
 </dict></plist>
@@ -83,4 +89,5 @@ codesign --verify --deep --strict "$STAGE"
 mkdir -p dist
 if [ -e "$APP" ]; then mv "$APP" ".build/kohne-$STAMP.app"; fi
 mv "$STAGE" "$APP"
-echo "Hazırdır: $APP"
+if grep -rqa "/Users/$USER" "$APP"; then echo "XƏBƏRDARLIQ: proqramın içində şəxsi qovluq yolu qalıb"; exit 1; fi
+echo "Hazırdır: $APP (macOS $MIN_OS və yuxarı)"

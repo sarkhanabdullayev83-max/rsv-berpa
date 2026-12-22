@@ -17,13 +17,14 @@ Uyğun nümunə tapılmasa: kameranı eyni ayarlara qoyub **başqa kartla** 1 d�
 
 - Sony FX3, Full HD 50p (H.264) çəkilişləri ilə yoxlanılıb. Başqa kamera və formatlar (4K, HEVC) sınaqdan keçməyib.
 - Səsin dodaqla uyğunluğunu proqram yoxlaya bilmir.
-- Bu Mac üçün yığılıb (Apple Silicon, eyni və ya daha yeni macOS). Apple imzası yoxdur, başqa Mac-da xəbərdarlıq çıxa bilər.
+- Bu Mac üçün yığılıb (Apple Silicon, macOS 27.2 və yuxarı). Apple imzası yoxdur, başqa Mac-da ilk açılışda icazə vermək lazımdır.
 
 ## Yenidən yığmaq
 
 ```bash
 brew install ffmpeg
-scripts/build-app.sh
+scripts/build-app.sh   # proqram
+scripts/make-dmg.sh    # yükləmə faylı: dist/RSV-Berpa-1.0.dmg
 ```
 
 Testlər: `swift test`. Həqiqi faylla test üçün `RSV_TEST_DIR` (içində RSV və MP4 olan qovluq) və `RSV_TOOL` (untrunc faylı) dəyişənlərini verin.

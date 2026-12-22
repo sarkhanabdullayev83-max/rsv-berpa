@@ -1,0 +1,17 @@
+RSV Bərpa 1.0
+
+TƏLƏB: Apple Silicon (M seriyalı) Mac, macOS 27.2 və ya daha yeni.
+
+QURAŞDIRMA
+1. "RSV Bərpa" ikonunu yanındakı Applications qovluğunun üstünə sürüşdürün.
+2. Applications qovluğundan açın.
+
+İLK AÇILIŞ
+Proqramın Apple imzası yoxdur, ona görə macOS ilk dəfə onu açmaya bilər.
+Faylı etibar etdiyiniz adamdan almısınızsa:
+System Settings > Privacy & Security > aşağıda "Open Anyway".
+
+LİSENZİYA
+Bərpanı untrunc edir (GPL-2.0): https://github.com/anthwlock/untrunc
+Versiya 80844ce; dəyişikliyimiz və lisenziya mətni proqramın içində,
+Contents/Resources qovluğundadır. FFmpeg və digər kitabxanalar: https://ffmpeg.org
