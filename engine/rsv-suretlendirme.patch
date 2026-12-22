@@ -1,0 +1,53 @@
+diff --git a/src/rsv.cpp b/src/rsv.cpp
+index be44e06..af2edfe 100644
+--- a/src/rsv.cpp
++++ b/src/rsv.cpp
+@@ -269,13 +269,38 @@ void Mp4::repairRsvBen(const string& filename) {
+ 		off_t rtmd_end = pos + rtmd_count * rtmd_packet_size;
+ 		off_t video_start = rtmd_end;  // Video starts immediately after rtmd block
+ 
++		if (video_start + 16 >= file_size) {
++			logg(W, "file ends inside an rtmd block, stopping at ", pos, "\n");
++			break;
++		}
++
+ 		logg(V, "GOP ", gop_count, ": rtmd at ", pos, " (", rtmd_count, " packets), video starts at ", video_start, "\n");
+ 
+ 		// Read buffer starting from video_start for frame detection
+ 		file_read.seek(video_start);
+-		size_t to_read = min((off_t)buf_size, file_size - video_start);
++		size_t full_read = min((off_t)buf_size, file_size - video_start);
++		size_t to_read = min((size_t)(16 * 1024 * 1024), full_read);
+ 		file_read.readChar((char*)buffer.data(), to_read);
+ 
++		// Locate the next rtmd block first, so only this GOP is scanned.
++		// Falls back to the full buffer if it is not within the small window.
++		size_t scan_end = 0;
++		while (true) {
++			const uchar* b = buffer.data();
++			const uchar* e = b + to_read - 12;
++			const uchar* q = b + min((size_t)(500 * 1024), to_read / 4);
++			bool found = false;
++			while (q < e && (q = (const uchar*)memchr(q, 0x00, e - q))) {
++				if (isRtmdHeader(q)) { found = true; break; }
++				q++;
++			}
++			scan_end = found ? min((size_t)(q - b) + 5, to_read) : to_read;
++			if (found || to_read == full_read) break;
++			to_read = full_read;
++			file_read.seek(video_start);
++			file_read.readChar((char*)buffer.data(), to_read);
++		}
++
+ 		// Find all video frames by searching for AUD patterns
+ 		// Use memchr for fast first-byte search, then verify remaining bytes
+ 		vector<off_t> frame_offsets;
+@@ -285,7 +310,7 @@ void Mp4::repairRsvBen(const string& filename) {
+ 		// H.264 AUD: 00 00 00 02 09
+ 		// HEVC AUD:  00 00 00 03 46
+ 		const uchar* buf_ptr = buffer.data();
+-		const uchar* buf_end = buf_ptr + to_read - 5;
++		const uchar* buf_end = buf_ptr + scan_end - 5;
+ 		const uchar* p = buf_ptr;
+ 		const int aud_pattern_len = 5;
+ 

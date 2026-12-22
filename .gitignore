@@ -1,0 +1,7 @@
+.build/
+dist/
+.env
+.DS_Store
+*.RSV
+*.MP4
+*.mp4
