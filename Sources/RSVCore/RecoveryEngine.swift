@@ -4,6 +4,11 @@ public struct RecoveryProgress: Equatable, Sendable {
     public enum Phase: Sendable { case scanning, saving }
     public var phase: Phase
     public var fraction: Double
+
+    public init(phase: Phase, fraction: Double) {
+        self.phase = phase
+        self.fraction = fraction
+    }
 }
 
 /// Turns the engine's text output into progress and remembers the last real messages.
