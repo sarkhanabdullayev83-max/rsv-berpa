@@ -3,9 +3,18 @@
 Sony kamerasının yarımçıq qalmış `.RSV` çəkilişlərini adi MP4-ə çevirən Mac proqramı.
 Görüntü yenidən sıxılmır, ona görə keyfiyyət itmir. Karta heç nə yazılmır.
 
+## Yükləmək
+
+**[RSV-Berpa-1.0.dmg yüklə](https://github.com/sarkhanabdullayev83-max/rsv-berpa/releases/latest/download/RSV-Berpa-1.0.dmg)** (17 MB)
+
+Tələb: Apple Silicon (M seriyalı) Mac, macOS 27.2 və ya daha yeni.
+
+1. `.dmg` faylını açın, "RSV Bərpa" ikonunu Applications qovluğuna sürüşdürün.
+2. Proqramın Apple imzası yoxdur. İlk açılışda macOS onu bloklasa: System Settings → Privacy & Security → **Open Anyway**.
+
 ## Necə istifadə olunur
 
-1. `dist/RSV Bərpa.app` faylını iki dəfə klikləyin.
+1. Applications qovluğundan **RSV Bərpa** proqramını açın.
 2. Kartı taxın: proqram yarımçıq çəkilişi və ona uyğun sağlam videonu özü tapır.
    (Fayl Mac-dadırsa, **+** düyməsi ilə seçin və ya pəncərəyə sürüşdürün.)
 3. **Bərpa et** düyməsini basın. Sonda bütün kadrlar avtomatik yoxlanılır.
